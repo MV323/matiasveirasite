@@ -4,7 +4,7 @@ title: "Matias Veira"
 description: "CPA und Finanzleiter in Berlin, an der Schnittstelle von Rechnungswesen, Finanzen und Technologie."
 
 intro: >-
-  Ich bin in den USA zugelassener CPA und Finanzleiter in Berlin. Ich baue
+  Ich bin CPA und Finanzleiter in Berlin. Ich baue
   Finanzfunktionen auf, die über Gesellschaften, Währungen und
   Rechtsordnungen hinweg tragen, und setze Technologie, zunehmend KI, ein,
   damit sie reibungsloser laufen.
@@ -47,7 +47,7 @@ expertise:
 about_title: "Über mich"
 credentials:
   - name: "CPA"
-    detail: "Certified Public Accountant (USA)"
+    detail: "Certified Public Accountant"
   - name: "M.Sc. Finance"
   - name: "B.Sc. Informatik"
     detail: "laufend"

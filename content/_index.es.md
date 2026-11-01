@@ -4,7 +4,7 @@ title: "Matias Veira"
 description: "CPA y líder de finanzas en Berlín, en el cruce entre contabilidad, finanzas y tecnología."
 
 intro: >-
-  Soy CPA (EE. UU.) y líder de finanzas, radicado en Berlín. Diseño áreas de
+  Soy CPA y líder de finanzas, radicado en Berlín. Diseño áreas de
   finanzas que se sostienen entre entidades, monedas y jurisdicciones, y uso
   la tecnología, cada vez más la IA, para que funcionen con menos fricción.
 
@@ -47,7 +47,7 @@ expertise:
 about_title: "Sobre mí"
 credentials:
   - name: "CPA"
-    detail: "Certified Public Accountant (EE. UU.)"
+    detail: "Contador Público"
   - name: "M.Sc. en Finanzas"
   - name: "Licenciatura en Ciencias de la Computación"
     detail: "en curso"

@@ -4,7 +4,7 @@ title: "Matias Veira"
 description: "CPA and finance leader in Berlin, working where accounting, finance and technology meet."
 
 intro: >-
-  I'm a US-licensed CPA and finance leader based in Berlin. I build finance
+  I'm a CPA and finance leader based in Berlin. I build finance
   functions that hold up across entities, currencies and jurisdictions, and I
   use technology, increasingly AI, to make them run with less friction.
 
@@ -45,7 +45,7 @@ expertise:
 about_title: "About"
 credentials:
   - name: "CPA"
-    detail: "Certified Public Accountant (US)"
+    detail: "Certified Public Accountant"
   - name: "M.Sc. in Finance"
   - name: "B.Sc. in Computer Science"
     detail: "in progress"
