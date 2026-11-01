@@ -1,0 +1,55 @@
+# ------------------------------------------------------------------
+# Site settings. The values under [params] are the ones you are most
+# likely to edit: contact details, LinkedIn, and the Impressum address.
+# ------------------------------------------------------------------
+baseURL = "https://matiasveira.com/"
+title = "Matias Veira"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+timeZone = "Europe/Berlin"
+
+[params]
+  email = "matias.veira@protonmail.com"
+  # Paste your full LinkedIn profile URL here, e.g. "https://www.linkedin.com/in/your-name/".
+  # Leave it empty and the LinkedIn links simply don't appear.
+  linkedin = ""
+  image = "images/og.jpg"
+
+  # Required for the Impressum (German legal notice). Must be a postal
+  # address where you can receive mail. Until "street" and "city" are
+  # filled in, the Impressum shows a visible warning instead.
+  [params.legal]
+    name = "Matias Veira"
+    street = ""
+    city = ""        # e.g. "10365 Berlin"
+    country = "Germany"
+
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en"
+    weight = 1
+  [languages.es]
+    label = "Español"
+    locale = "es"
+    weight = 2
+  [languages.de]
+    label = "Deutsch"
+    locale = "de"
+    weight = 3
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+[outputs]
+  home = ["html"]
+  section = ["html", "rss"]
+  page = ["html"]
+
+[sitemap]
+  changeFreq = "monthly"

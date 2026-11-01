@@ -1,0 +1,15 @@
+{{- $page := . }}
+<ul class="lang-switch" aria-label="{{ T "choose_language" }}">
+  {{- range hugo.Sites }}
+    {{- $l := .Language }}
+    {{- $target := .Home }}
+    {{- range $page.AllTranslations }}{{ if eq .Lang $l.Lang }}{{ $target = . }}{{ end }}{{ end }}
+    <li>
+      {{- if eq $l.Lang $page.Lang }}
+      <span class="lang-current" aria-current="true" title="{{ $l.Label }}"><abbr title="{{ $l.Label }}">{{ upper $l.Lang }}</abbr></span>
+      {{- else }}
+      <a href="{{ $target.RelPermalink }}" hreflang="{{ $l.Lang }}" lang="{{ $l.Lang }}" title="{{ $l.Label }}"><abbr title="{{ $l.Label }}">{{ upper $l.Lang }}</abbr></a>
+      {{- end }}
+    </li>
+  {{- end }}
+</ul>

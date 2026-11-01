@@ -1,3 +1,8 @@
 # macOS metadata
 .DS_Store
 **/.DS_Store
+
+# Hugo build output (Netlify builds it fresh on every deploy)
+/public/
+/resources/_gen/
+.hugo_build.lock

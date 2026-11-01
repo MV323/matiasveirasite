@@ -1,0 +1,14 @@
+{{- /* Context: dict "posts" (slice of pages) */ -}}
+{{- $lang := site.Language.Lang }}
+<ul class="post-list">
+  {{- range .posts }}
+  <li class="post-item">
+    <p class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      {{- if ne .Lang $lang }}<span class="post-lang">{{ T (printf "only_in_%s" .Lang) }}</span>{{ end }}
+    </p>
+    <h3 class="post-title"><a href="{{ .RelPermalink }}"{{ if ne .Lang $lang }} hreflang="{{ .Lang }}"{{ end }}>{{ .Title }}</a></h3>
+    {{- with .Params.summary }}<p class="post-summary">{{ . }}</p>{{ end }}
+  </li>
+  {{- end }}
+</ul>

@@ -1,0 +1,19 @@
+{{- $home := site.Home.RelPermalink }}
+{{- $posts := partial "posts.html" . }}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="{{ $home }}">Matias Veira</a>
+    <nav class="site-nav" aria-label="{{ T "menu" }}">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">{{ T "menu" }}</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="{{ $home }}#expertise">{{ T "nav_expertise" }}</a></li>
+        <li><a href="{{ $home }}#about">{{ T "nav_about" }}</a></li>
+        {{- if $posts }}
+        <li><a href="{{ (site.GetPage "/blog").RelPermalink }}">{{ T "nav_writing" }}</a></li>
+        {{- end }}
+        <li><a href="{{ $home }}#contact">{{ T "nav_contact" }}</a></li>
+      </ul>
+    </nav>
+    {{- partial "language-switch.html" . }}
+  </div>
+</header>
