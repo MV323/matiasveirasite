@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { translations } from '../../../i18n/translations';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => data.lang === 'en');
+  return posts.map((post) => ({
+    params: { slug: post.slug.replace('en/', '') },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const t = translations['en'];
+const cleanSlug = post.slug.replace('en/', '');
+---
+
+<BaseLayout
+  lang="en"
+  title={`${post.data.title} — Matías Veira`}
+  description={post.data.description}
+  currentPath={`writing/${cleanSlug}/`}
+>
+  <article class="mx-auto max-w-3xl px-6 py-16 md:py-24">
+    <a href="/en/#writing" class="font-mono text-xs text-emerald-400 transition hover:text-emerald-300">
+      {t.writing.backToAll}
+    </a>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3 font-mono text-xs text-slate-400">
+      <span class="rounded border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-300">
+        {post.data.tag}
+      </span>
+      <span>{post.data.pubDate.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+      <span>·</span>
+      <span>{post.data.readTime}</span>
+    </div>
+
+    <h1 class="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      {post.data.title}
+    </h1>
+    <p class="mt-4 text-lg leading-relaxed text-slate-400">
+      {post.data.description}
+    </p>
+
+    <div class="prose prose-invert prose-emerald mt-12 max-w-none border-t border-white/10 pt-10 prose-headings:font-semibold prose-headings:tracking-tight prose-p:leading-relaxed prose-p:text-slate-300 prose-li:text-slate-300">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
