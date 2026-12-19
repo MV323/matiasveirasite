@@ -1,0 +1,259 @@
+---
+import { getCollection } from 'astro:content';
+import { translations, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+
+const allPosts = await getCollection('blog', ({ data }) => data.lang === lang);
+const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+function formatDate(date: Date, locale: Lang) {
+  const map = { en: 'en-US', es: 'es-ES', de: 'de-DE' };
+  return date.toLocaleDateString(map[locale], { year: 'numeric', month: 'short', day: 'numeric' });
+}
+---
+
+<div class="mx-auto max-w-5xl px-6">
+  <!-- 1. HERO -->
+  <section class="py-20 md:py-28">
+    <div class="grid items-center gap-12 md:grid-cols-[1fr_240px]">
+      <div>
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs text-emerald-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          {t.hero.eyebrow}
+        </div>
+        <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl md:leading-[1.12]">
+          {t.hero.headline}
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          {t.hero.subheadline}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="#contact"
+            class="rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-medium text-slate-950 transition hover:bg-emerald-400"
+          >
+            {t.hero.ctaPrimary}
+          </a>
+          <a
+            href="https://linkedin.com/in/matiasveira"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-white/10 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/25 hover:bg-white/[0.06]"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href="/images/Matias-Veira-CV.pdf"
+            target="_blank"
+            class="rounded-lg border border-white/10 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-slate-300 transition hover:border-white/25 hover:text-white"
+          >
+            {t.hero.ctaCv}
+          </a>
+        </div>
+        <p class="mt-6 font-mono text-xs text-slate-500">{t.hero.location}</p>
+      </div>
+
+      <!-- Profile Photo -->
+      <div class="mx-auto w-52 md:w-60">
+        <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 p-1.5 shadow-2xl">
+          <img
+            src="/images/matias-veira.jpg"
+            alt="Matías Veira"
+            class="aspect-[4/5] w-full rounded-xl object-cover object-top"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CORE PILLARS -->
+  <section id="pillars" class="reveal border-t border-white/[0.06] py-20">
+    <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">{t.pillars.label}</p>
+    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{t.pillars.title}</h2>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {t.pillars.items.map((item) => (
+        <div class="spotlight-card rounded-2xl p-7">
+          <span class="font-mono text-xs text-emerald-400">{item.num}</span>
+          <h3 class="mt-3 text-lg font-semibold text-white">{item.title}</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-400">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. SOLUTIONS & PROJECTS -->
+  <section id="solutions" class="reveal border-t border-white/[0.06] py-20">
+    <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">{t.solutions.label}</p>
+    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{t.solutions.title}</h2>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {t.solutions.items.map((item) => (
+        <div class="spotlight-card flex flex-col justify-between rounded-2xl p-7">
+          <div>
+            <span class="inline-block rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-emerald-300">
+              {item.tag}
+            </span>
+            <h3 class="mt-4 text-lg font-semibold text-white">{item.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">{item.desc}</p>
+          </div>
+          <div class="mt-5 border-t border-white/[0.06] pt-4 text-xs font-medium text-emerald-300/90">
+            {item.impact}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. WRITING & PUBLICATIONS -->
+  <section id="writing" class="reveal border-t border-white/[0.06] py-20">
+    <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">{t.writing.label}</p>
+    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{t.writing.title}</h2>
+    <p class="mt-2 max-w-2xl text-sm text-slate-400">{t.writing.intro}</p>
+
+    <div class="mt-8 space-y-4">
+      {posts.map((post) => {
+        const cleanSlug = post.slug.replace(`${lang}/`, '');
+        return (
+          <a
+            href={`/${lang}/writing/${cleanSlug}/`}
+            class="spotlight-card block rounded-2xl p-6 md:p-7"
+          >
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-400">
+              <span class="rounded border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-emerald-300">
+                {post.data.tag}
+              </span>
+              <span>{formatDate(post.data.pubDate, lang)}</span>
+              <span>·</span>
+              <span>{post.data.readTime}</span>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-white">{post.data.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">{post.data.description}</p>
+            <span class="mt-4 inline-block font-mono text-xs text-emerald-400">{t.writing.readMore}</span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 5. EXPERIENCE SNAPSHOT -->
+  <section id="experience" class="reveal border-t border-white/[0.06] py-20">
+    <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">{t.experience.label}</p>
+    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{t.experience.title}</h2>
+
+    <div class="mt-10 space-y-6 border-l border-white/10 pl-6">
+      {t.experience.items.map((job) => (
+        <div class="relative">
+          <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-emerald-400 bg-[#07090E]"></span>
+          <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+            <h3 class="text-base font-semibold text-white">
+              {job.role} <span class="font-normal text-slate-400">— {job.company}</span>
+            </h3>
+            <span class="font-mono text-xs text-slate-500">{job.dates}</span>
+          </div>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-400">{job.summary}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 6. CREDENTIALS, STACK & SPEAKING PHOTO -->
+  <section class="reveal border-t border-white/[0.06] py-20">
+    <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">{t.credentials.label}</p>
+    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{t.credentials.title}</h2>
+
+    <div class="mt-10 grid items-start gap-8 md:grid-cols-[1.2fr_0.8fr]">
+      <div class="space-y-6">
+        <div class="spotlight-card rounded-2xl p-6">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-400">{t.credentials.eduTitle}</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+            {t.credentials.edu.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/80"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="spotlight-card rounded-2xl p-6">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-400">{t.credentials.stackTitle}</h3>
+          <div class="mt-4 space-y-3.5 text-sm">
+            {t.credentials.stackGroups.map((g) => (
+              <div>
+                <span class="font-medium text-white">{g.label}: </span>
+                <span class="text-slate-400">{g.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 p-1.5">
+        <img
+          src="/images/speaking.jpg"
+          alt="Matías Veira speaking"
+          class="aspect-[4/5] w-full rounded-xl object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT -->
+  <section id="contact" class="reveal border-t border-white/[0.06] py-20">
+    <div class="spotlight-card rounded-3xl p-8 md:p-12">
+      <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">{t.contact.label}</p>
+      <h2 class="mt-2 text-3xl font-semibold tracking-tight text-white">{t.contact.title}</h2>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+        {t.contact.copy}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <a
+          href="mailto:matias.veira@protonmail.com"
+          class="rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-medium text-slate-950 transition hover:bg-emerald-400"
+        >
+          matias.veira@protonmail.com
+        </a>
+        <button
+          id="copy-email-btn"
+          data-copied-label={t.contact.copied}
+          data-default-label={t.contact.copyEmail}
+          class="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2.5 font-mono text-xs text-slate-300 transition hover:border-white/25 hover:text-white"
+        >
+          {t.contact.copyEmail}
+        </button>
+        <a
+          href="https://linkedin.com/in/matiasveira"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-lg border border-white/10 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/25"
+        >
+          LinkedIn ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const btn = document.getElementById('copy-email-btn');
+  if (btn) {
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText('matias.veira@protonmail.com');
+      const copied = btn.getAttribute('data-copied-label') || 'Copied!';
+      const def = btn.getAttribute('data-default-label') || 'Copy Email';
+      btn.textContent = copied;
+      setTimeout(() => {
+        btn.textContent = def;
+      }, 2000);
+    });
+  }
+</script>

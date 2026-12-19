@@ -1,7 +1,0 @@
-{{- $l := site.Params.legal }}
-{{- if and $l.street $l.city }}
-<p class="address">{{ $l.name }}<br>{{ $l.street }}<br>{{ $l.city }}<br>{{ $l.country }}</p>
-{{- else }}
-{{- warnf "Impressum: postal address missing. Fill in [params.legal] street and city in hugo.toml." }}
-<p class="address address--missing" role="alert">{{ $l.name }}<br><strong>Address missing: fill in street and city under [params.legal] in hugo.toml.</strong></p>
-{{- end }}

@@ -1,8 +1,0 @@
-{{ define "main" }}
-<article class="wrap page-body post">
-  <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
-  <h1 class="page-title">{{ .Title }}</h1>
-  <div class="prose">{{ .Content }}</div>
-  <p class="post-back"><a class="text-link" href="{{ (site.GetPage "/blog").RelPermalink }}">{{ T "back_to_writing" }}</a></p>
-</article>
-{{ end }}
